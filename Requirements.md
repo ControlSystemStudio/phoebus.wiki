@@ -9,8 +9,8 @@
 * adapters: a pluggable service allowing an object to be used for a specific purpose
   * example: if a GUI element adapts to a PV, it can be used to open a probe with that PV
 * autocomplete: a way to provide suggestions when typing
+* email: the ability to send emails with attachments
 * jobs: a service to support background execution of runnables and callables including progress information and cancelability
-* logging
 * preferences
 * selection: any application can get access to the item or items currently selected
 
@@ -36,3 +36,4 @@
   * context menu service
 * help opens an internal browser: a combination of top-level information, applications help and preference settings. Applications can contribute their own help by creating `doc/index.rst`
 * undo and redo stack
+* `java.util.logging` configuration UI
