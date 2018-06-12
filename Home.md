@@ -8,9 +8,23 @@ The Phoebus project aims to replace Eclipse RCP with a lightweight framework bas
 
 The CS-Studio Eclipse project will be supported as long as sites are prepared to contribute to its maintenance.
 
+## Terminology
+
+A CS-Studio _product_ is a Java application that contains a number of different applications that can be used as part of a control system interface. A facility might build its own product including the tools relevant to that facility.
+
+An _application_ is an interface to some part of a control system. Examples include Display Builder, used for building control system interface GUIs, and Databrowser, used for visualising data from an archiver.
+
+CS-Studio contains _core_ code, useful to multiple applications.
+
+_CS-Studio Eclipse_ is the original CS-Studio project, based on Eclipse RCP. _CS-Studio Phoebus_ is the new project, based only on JavaFX.
+
 ## Aims
 
-See [[Requirements]].
+The applications in CS-Studio Phoebus should be as compatible as possible with those in CS-Studio Eclipse.
+
+As much code as possible should be shared between CS-Studio Phoebus and CS-Studio Eclipse. 
+
+See also [[Requirements]].
 
 ## Display Builder
 
