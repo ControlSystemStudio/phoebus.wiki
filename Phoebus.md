@@ -14,7 +14,7 @@ An _application_ is an interface to some part of a control system. Examples incl
 
 CS-Studio contains _core_ code, useful to multiple applications.
 
-_CS-Studio Eclipse_ is the original CS-Studio project, based on Eclipse RCP. _CS-Studio Phoebus_ is the new project, based only on JavaFX.
+_CS-Studio Eclipse_ is the original CS-Studio project, based on Eclipse RCP. _CS-Studio Phoebus_ is the new project, based primarily on JavaFX.
 
 ## Aims
 
