@@ -8,8 +8,9 @@
 
 * adapters: a pluggable service allowing an object to be used for a specific purpose
   * example: if a GUI element adapts to a PV, it can be used to open a probe with that PV
-* autocomplete
+* autocomplete: a way to provide suggestions when typing
 * jobs: a service to support background execution of runnables and callables including progress information and cancelability
+* logging
 * preferences
 * selection: any application can get access to the item or items currently selected
 
@@ -29,4 +30,9 @@
 
 * macros: utility code for defining and resolving macros
 * persistence: code for persisting and retrieving information
-
+* UI utilities:
+  * pop-up dialogs
+  * pop-overs for lightweight dialogs
+  * context menu service
+* help opens an internal browser: a combination of top-level information, applications help and preference settings. Applications can contribute their own help by creating `doc/index.rst`
+* undo and redo stack
