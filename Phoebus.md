@@ -18,9 +18,9 @@ _CS-Studio Eclipse_ is the original CS-Studio project, based on Eclipse RCP. _CS
 
 ## Aims
 
-The applications in CS-Studio Phoebus should be as compatible as possible with those in CS-Studio Eclipse.
-
-As much code as possible should be shared between CS-Studio Phoebus and CS-Studio Eclipse. 
+* The applications in CS-Studio Phoebus should be as compatible as possible with those in CS-Studio Eclipse.
+* As much code as possible should be shared between CS-Studio Phoebus and CS-Studio Eclipse. 
+* The Phoebus framework should provide the useful functionality previously provided by Eclipse RCP.
 
 See also [[Requirements]].
 
