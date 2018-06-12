@@ -1,5 +1,3 @@
-# Phoebus
-
 Phoebus is an update to the [Control System Studio](http://controlsystemstudio.org) project.
 
 CS-Studio was originally built using the Eclipse Rich Client Platform (RCP), but over time this toolkit has become  restrictive and is the cause of a number of problems both for users and developers.
