@@ -1,0 +1,127 @@
+Display Builder Compatibility
+=============================
+
+The display builder includes converters from MEDM and EDM, see online help for details on how to invoke them.
+
+It can directly open most BOY `*.opi` files, and a large number of BOY displays will simply "work"
+without modifications. If adjustments are necessary, open the `*.opi` file in the Display Builder editor,
+modify as desired, and save the file. The display will be saved in the `*.bob` file format.
+It is not necessary to delete the old `*.opi` file. When opening a file, the Display Builder will check for
+both a `*.bob` and `*.opi` file, preferring the former.
+By keeping the `*.opi` file, you can thus continue to use BOY while transitioning those files that require
+editing.
+
+Keep in mind that the transition from MEDM, EDM, BOY to the Display Builder is unlikely to be the last
+and only update that a long-running site will have to perform. For example, you might also want to
+access Display Builder files via a web runtime.
+The following comments on specific widgets and functionalities are meant to help with the transition to
+the Display Builder and also guide you to create displays that will be easier to port to the next tool.
+
+
+General use of Widgets and Properties
+-------------------------------------
+
+Try to use the appropriate widget, and adjust as few properties as necessary.
+For example, pick a `Label` widget and set its `text` to show a static text.
+Pick a `Text Update` widget and set its `pv_name` to display the current value of that PV,
+formatted based on information from the PV (precision, units, ..),
+with an alarm indication.
+
+If the PV was not configured to provide precision, units etc., it is tempting to configure
+this on the Text Update widget, but such details differ between tools, so it's best to
+fix the PV configuration. Likewise, different tools may offer different ways to indicate
+alarms, but for long-term maintainability it's best to leave the alarm indication settings
+at their default.
+
+Both BOY and the Display Builder allow sites to add their own widget types.
+When importing BOY displays into the Display Builder, you might see warnings
+about unsupported widget types when the BOY display contained a widget
+that is not available, for example because it was a site-specific widget
+that has not been implemented, yet.
+
+
+Labels
+------
+
+Instead of configuring the specific font settings, try to select one of the predefined fonts.
+
+
+Text Update
+-----------
+
+Some BOY displays misused Text Update widgets as labels by leaving the `pv_name` empty and
+instead directly configuring the `text`. On import, the Display Builder will convert these
+into `Label` widgets with a warning
+```
+Replacing TextUpdate Widget 'Text Update_69' (textupdate) with 'text' but no 'pv_name' with a Label
+```
+
+
+LED, MultiStateLED
+------------------
+
+BOY included just one LED widget type but with different functionality based on the number of states.
+The Display Builder converts LEDs with two states into the new `LED` widget,
+which has two states ('off', 'on') and can handle boolean PVs, check the bit of a numeric PV, or check for zero vs. non-zero values of numeric PVs.
+BOY LEDs with more than two states are converted into the new `MultiStateLED` widget which has N states
+and can handle numeric or enumerated PVs.
+
+Some legacy displays contain LEDs with rules to update the widget color,
+i.e. both the primary PV and a rule driven by a second PV influence the LED color.
+Ideally, logic to summarize both PVs is added to the IOC,
+providing a plain PV that can directly drive an LED or MultiStateLED with just
+one primary PV.
+
+
+Plots
+-----
+
+The Display Builder provides several plot widgets:
+
+ * `XYPlot` for waveforms
+ * `Stripchart` and `Data Browser` for scalar PVs over time
+
+The BOY `XYGraph` widget implemented both functionalities,
+but which one it actually performed would often depend on the data type of the PV,
+which is only known at runtime.
+
+When opening a display, or when bulk-converting displays offline, the PV data type
+is unknown. The Display Builder thus converts most BOY plots into `XYPlot` widgets.
+Such displays likely require manual editing to adjust details,
+and/or to replace the plot with a `Stripchart` or `Data Browser` widget.
+
+
+Tabs
+----
+
+The Display Builder can handle the BOY "Tabbing Container",
+resulting in the same functionality of a tabbed container where the content of each tab is
+immediately available.
+
+It is, however, often sufficient and much more efficient to use the new `Navigation Tabs`
+widget where the tabs switch between different embedded displays,
+running only one of them at a time,
+replacing the content as tabs are selected. 
+Consider updating converted displays with "Tabs" with "Navigation Tabs".
+
+Scripts
+-------
+
+Scripts allow BOY or Display Builder panels to perform nearly arbitrary functions
+which would ordinarily require a separate application.
+At the same time, each script is in fact a (small) application, implemented
+based on the BOY or Display Builder API.
+Like any application code, a script needs to be updated as the API changes.
+A script implemented for BOY will need to be rewritten for the Display Builder.
+Check the Display Builder examples under `script_util` for hints on porting
+scripts. 
+
+
+Rules
+-----
+
+Rules are more portable than scripts, but they are still a special feature
+of BOY and the Display Builder that might not be supported by the next tool.
+Existing BOY rules may refer to widget properties that do not map to
+Display Builder widget properties.
+
