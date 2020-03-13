@@ -26,6 +26,9 @@ See also [[Requirements]].
 
 ## Display Builder
 
-Display Builder is a CS-Studio application for creating operator interfaces. It is designed to replace BOY. It runs in both CS-Studio Eclipse and CS-Studio Phoebus.
+Display Builder is a CS-Studio application for creating operator interfaces. It is designed to replace BOY.
+In 2016, it was developed for CS-Studio Eclipse.
+Until about May 2019 it was available for both the Eclipse- and Phoebus-based CS-Studio.
+Since then, its development focused on Phoebus.
 
 See also [[Display Builder Compatibility]].
