@@ -49,11 +49,15 @@ Instead of configuring the specific font settings, try to select one of the pred
 Text Update
 -----------
 
-Some BOY displays misused Text Update widgets as labels by leaving the `pv_name` empty and
+Some BOY displays misused `Text Update` widgets as labels by leaving the `pv_name` empty and
 instead directly configuring the `text`. On import, the Display Builder will convert these
 into `Label` widgets with a warning
+
 ```
-Replacing TextUpdate Widget 'Text Update_69' (textupdate) with 'text' but no 'pv_name' with a Label
+Replacing TextUpdate Widget
+ 'Text Update_69' (textupdate)
+ with 'text' but no 'pv_name'
+ with a Label
 ```
 
 
