@@ -104,6 +104,27 @@ running only one of them at a time,
 replacing the content as tabs are selected. 
 Consider updating converted displays with "Tabs" with "Navigation Tabs".
 
+
+Paths
+-----
+
+The Display Builder thus supports only absolute or relative links.
+Several EPICS display tools support a search path for locating related displays,
+embedded displays, symbol files etc.
+While this can be convenient in the short term, it tends to create a maintenance issue
+because it is often unclear which file will be used, especially if the same file exists
+at different locations along the search path.
+Links in HTML pages, on the other hand, require absolute or relative links, which has
+proven to be very successful.
+
+You are encouraged to use relative links whenever possible, because this will allow
+relocating a complete directory tree. It will also allow accessing the same files both
+locally via file links like `/home/controls/displays/...` and remotely via `http://display_file_server.site.org/controlroom/displays/...`.
+When configuring a related display or embedded display or image file name, the display editor
+will try to turn the file path that you select in the file browser into a link that is relative
+to the edited display.
+
+
 Scripts
 -------
 
