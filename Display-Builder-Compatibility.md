@@ -128,14 +128,7 @@ to the edited display.
 Scripts
 -------
 
-Scripts allow BOY or Display Builder panels to perform nearly arbitrary functions
-which would ordinarily require a separate application.
-At the same time, each script is in fact a (small) application, implemented
-based on the BOY or Display Builder API.
-Like any application code, a script needs to be updated as the API changes.
-A script implemented for BOY will need to be rewritten for the Display Builder.
-Check the Display Builder examples under `script_util` for hints on porting
-scripts. 
+See [[Display Builder Script Compatibility]].
 
 
 Rules
