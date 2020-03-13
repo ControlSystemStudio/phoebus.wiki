@@ -65,6 +65,14 @@ widget.setPropertyValue("text", "Hello!")
 Many widgets have the same property names, but you will need to check for each widget.
 
 
+Label, Text Update
+------------------
+
+Some legacy displays use Labels where the `text` is updated by a script.
+Ideally, those can be removed by instead creating suitable PVs which
+provide the necessary text, and then simply display them with a `Text Update` widget.
+
+
 Read and Write PVs
 ------------------
 
