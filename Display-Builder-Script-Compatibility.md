@@ -3,9 +3,15 @@ Display Builder Script Compatibility
 
 Scripts allow BOY or Display Builder panels to perform nearly arbitrary functions
 which would ordinarily require a separate application.
+
+Compared to BOY, Display Builder scripts are more powerful because they are executed
+off the UI thread. While BOY could only execute one script at a time,
+blocking the complete UI while any script is running,
+the Display Builder can execute one script per display
+without directly impacting the UI responsiveness.
+
 At the same time, each script is in fact a (small) application, implemented
 based on the BOY or Display Builder API.
-
 Like any application code, a script needs to be updated as the API changes.
 A script implemented for BOY will need to be rewritten for the Display Builder.
 Check the Display Builder examples under `script_util` for hints on porting
@@ -18,8 +24,7 @@ Imports
 -------
 
 These imports are patched automatically when opening `*.opi` files,
-but to avoid the associated warning best replace
-
+replacing
 ```
 from org.csstudio.opibuilder.scriptUtil import PVUtil
 from org.csstudio.opibuilder.scriptUtil import ScriptUtil
@@ -29,6 +34,9 @@ with
 from org.csstudio.display.builder.runtime.script import PVUtil
 from org.csstudio.display.builder.runtime.script import ScriptUtil
 ```
+
+There will be a warning message, though, which you best avoid
+by updating your script imports.
 
 
 Debugging Scripts
@@ -57,8 +65,8 @@ widget.setPropertyValue("text", "Hello!")
 Many widgets have the same property names, but you will need to check for each widget.
 
 
-Read, write PVs
----------------
+Read and Write PVs
+------------------
 
 Widgets are invoked with `pvs[]` set to the script's PVs.
 The `PVUtil` is very similar, no change to for example
@@ -71,6 +79,86 @@ To write a value to the PV, use
 pvs[0].write(3.14)
 pvs[1].write("String PV")
 ```
+
+
+Script Triggers
+---------------
+
+Scripts are executed whenever any of the attached PVs sends a value,
+except for PVs that are configured to not trigger the script.
+
+This includes the initial value that a PV sends when we first connect,
+so each script will trigger at least once when a display is opened
+and all PVs connect.
+
+In BOY, scripts ran within the UI thread, which tended to suppress
+that initial update.
+
+Triggers are cached, not queued.
+
+When a PV triggers a script, it is scheduled for execution.
+Additional triggers from the same or other PVs while the script is already
+scheduled have no effect.
+Once the script executes, triggers will re-schedule the script.
+
+Only connected PVs can send updates which trigger a script.
+When reading the value of a PV inside the script, that is the 'current' value
+of the PV. For a rapidly changing PV, the following is possible:
+
+ * PV sends value 1, which triggers the script
+ * PV sends values 2, 3, 4, but script is already scheduled
+ * Script executes, and `PVUtil.getInt(pvs[0])` now returns 4
+
+Though unlikely, it is also possible that
+
+ * PV sends value 1, which triggers the script
+ * PV disconnects
+ * Script executes, and `PVUtil.getInt(pvs[0])` now throws exception because PV has no value
+
+Script can thus be used to support a generic user display,
+using a best effort to indicate the most recent value of PVs.
+Script cannot implement a data acquisition system which dependably
+handles every value sent by a PV.
+
+
+Trigger Script via Button
+-------------------------
+
+Scripts can be attached to Action Button actions.
+Pressing the button will then invoke the script.
+But such scripts cannot receive additional PVs.
+
+To trigger a script from a button, and receive additional PVs
+in the script, consider the following setup:
+
+ * Button with action to write `1` to `loc://do_it(0)`
+ * Script is triggered by that PV, and maybe uses additional non-triggering PVs.
+   The script can be attached to any widget,
+   but the button is a suggested place to simplify locating the script.
+
+In BOY, such a script would often only run when the button is pressed,
+because it is executed by the UI thread, but exact behavior is not predictable.
+
+In the Display Builder, the script will run whenever the PV sends a value, which includes
+the initial value when the display is first opened. 
+Scripts that are supposed to run when a button is pressed thus need to be implemented like this:
+
+```
+# Script is triggered whenever 'do_it' changes
+do_it = PVUtil.getInt(pvs[0])
+if do_it:
+    # Do what you need to do
+    # ...
+
+    # Reset trigger
+    pvs[0].write(0)
+# else: Display just opened, or do_it reset to 0
+```
+
+This script will be triggered when the display is opened and the local PV connects
+with initial value 0. When the button is pressed, the PV triggers the script with
+value 1 and we do what we need to do, finally resetting the PV.
+The script will be called again because of that new value 0, but not do anything.
 
 
 Opening Displays
