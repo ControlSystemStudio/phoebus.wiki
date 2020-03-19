@@ -1,7 +1,26 @@
 Display Builder Compatibility
 =============================
 
-The display builder includes converters from MEDM and EDM, see online help for details on how to invoke them.
+Display tools for EPICS include MEDM, EDM, CS-Studio BOY, the Display Builder, and more.
+They all use different source code, are based on different graphics libraries, and use different file formats, naturally limiting their compatibility.
+For various reasons, you might be interested in transitioning from one tool to another.
+Keep in mind, though, that the transition from MEDM, EDM, BOY to the Display Builder is unlikely to be the last
+and only update that a long-running site will have to perform. For example, you might also want to
+access Display Builder files via a web runtime.
+
+The Display Builder was implemented with compatibility in mind:
+
+ * The `*.bob` files use an XML format with comparably compact and generic tag notations.
+   Instead of for example using `typeId="org.csstudio.opibuilder.widgets.Label"`,
+   which suggests that this file is specific to one tool,
+   it uses just `type="Label"`.
+ * Widgets are designed to be single-purpose. Compared to BOY, the `LED` has been replaced
+   by a binary LED widget and a separate Multi-State LED. The BOY `XYGraph` has been replaced
+   by several more specific plotting widgets.
+
+Generic file formats and widgets with a specific meaning will be easier to translate into the next tool.
+
+The Display Builder includes converters from MEDM and EDM, see online help for details on how to invoke them.
 
 It can directly open most BOY `*.opi` files, and a large number of BOY displays will simply "work"
 without modifications. If adjustments are necessary, open the `*.opi` file in the Display Builder editor,
@@ -11,11 +30,12 @@ both a `*.bob` and `*.opi` file, preferring the former.
 By keeping the `*.opi` file, you can thus continue to use BOY while transitioning those files that require
 editing.
 
-Keep in mind that the transition from MEDM, EDM, BOY to the Display Builder is unlikely to be the last
-and only update that a long-running site will have to perform. For example, you might also want to
-access Display Builder files via a web runtime.
 The following comments on specific widgets and functionalities are meant to help with the transition to
 the Display Builder and also guide you to create displays that will be easier to port to the next tool.
+
+Still, an automated, perfect conversion will never be possible.
+Each site needs to decide if or when it is advantegeous to transition to a new tool,
+or if it is more viable to stay with the existing tool.
 
 
 General use of Widgets and Properties
