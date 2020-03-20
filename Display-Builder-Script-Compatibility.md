@@ -184,6 +184,11 @@ ScriptUtil.openDisplay(widget, "SomeDisplay.bob", "REPLACE", None)
 
 If you need to pass macros, you can pass a plain Python map.
 
+```
+macros = { "NAME": "Value", "Other": "18" } 
+ScriptUtil.openDisplay(widget, "SomeDisplay.bob", "REPLACE", macros)
+```
+
 
 Message Boxes, UI interactions
 ------------------------------
