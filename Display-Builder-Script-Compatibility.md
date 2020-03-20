@@ -20,6 +20,33 @@ scripts.
 Below are some specific script porting hints.
 
 
+Jython vs JavaScript
+--------------------
+
+BOY has supported both JavaScript and Jython.
+The JavaScript started with the Rhino engine, which was then replaced by the Nashorn JS engine
+included in Java 8, which was then removed from the JDK.
+
+Nashorn requires changes to Rhino scripts because 'importPackage' is no longer supported.
+Instead of importPackage, use the fully qualified name.
+
+Example:
+```
+importPackage(Packages.org.csstudio.opibuilder.scriptUtil);
+widget.setPropertyValue("text", PVUtil.getString(pvs[0]));
+```
+
+needs to change into the following, including use of the new package name:
+```
+PVUtil = org.csstudio.display.builder.runtime.script.PVUtil;
+widget.setPropertyValue("text", PVUtil.getString(pvs[0]));
+```
+
+While the long-term future of either scripting support in Java is not known,
+Jython is for now preferred because it has been longer-lived than the changing JS script support.
+The following hints are thus for Jython.
+
+
 Imports
 -------
 
