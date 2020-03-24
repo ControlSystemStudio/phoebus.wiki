@@ -92,6 +92,26 @@ widget.setPropertyValue("text", "Hello!")
 Many widgets have the same property names, but you will need to check for each widget.
 
 
+Widgets vs. Display
+-------------------
+
+BOY merged all 'linked' (embedded) displays into one large display model, delaying
+the UI until the complete model had been obtained.
+
+The Display Builder treats embedded displays as a black box. Each embedded widget
+asynchronously loads its content.
+
+BOY published a `display` variable for accessing the root of the display model.
+In the Display Builder, scripts have access to two related pieces of information.
+
+`widget.getDisplayModel()` provides access to the closest 'root' of a widget's
+display model. For content within an embedded widget, this would be the model root
+of that child model.
+
+`widget.getTopDisplayModel()` provides access to the top-level model,
+i.e. the overall display root that is shown in a panel.
+
+
 Label, Text Update
 ------------------
 
