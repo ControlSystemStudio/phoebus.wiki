@@ -112,6 +112,26 @@ of that child model.
 i.e. the overall display root that is shown in a panel.
 
 
+Locating Widgets by Name
+------------------------
+
+Ideally, scripts are attached to a widget, so they can use the `widget`
+variable to access the widget to which they are attached.
+
+Scripts that operate on multiple widgets can locate those via their name.
+
+In BOY, this was done via
+```
+other_widget = display.getWidget("NameOfOtherWidget")
+```
+
+In the display builder, this is done via 
+
+```
+other_widget = ScriptUtil.findWidgetByName(widget, "NameOfOtherWidget")
+```
+
+
 Label, Text Update
 ------------------
 
