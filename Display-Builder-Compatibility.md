@@ -149,6 +149,34 @@ will try to turn the file path that you select in the file browser into a link t
 to the edited display.
 
 
+Actions, Action Buttons
+-----------------------
+
+Actions can open other displays, execute external commands etc.
+Actions are primarily used with the Action Button widget,
+where pressing the button at runtime invokes the action.
+
+For compatibility with legacy tools actions can also be assigned
+to other widgets, where they will then appear in the context menu.
+While BOY would in some cases trigger such actions from a plain mouse click,
+this is not supported for several reasons:
+
+ * In a control system display, the widget functionality needs to be obvious.
+   Button: Will do something when clicked.
+   This is not a video game where one should try to click on everything
+   just in case there's some hidden functionality there.
+
+ * Quite a few widgets already react to the primary mouse button click,
+   for example a text entry widget will start editing.
+    
+If a hidden action needs to be assigned to a click on some region,
+an action button with the 'transparent' option selected can be placed
+over that region.
+If you end up with many displays that have transparent i.e. invisible buttons
+and operators need to guess where they can click,
+you may want to look for professional help.
+
+
 Scripts
 -------
 
