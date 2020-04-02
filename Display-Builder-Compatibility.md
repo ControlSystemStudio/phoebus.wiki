@@ -64,6 +64,8 @@ Labels
 ------
 
 Instead of configuring the specific font settings, try to select one of the predefined fonts.
+Some BOY screens used Labels with a rule or script to update the text.
+Better use a Text Update with a PV.
 
 
 Text Update
@@ -191,3 +193,7 @@ of BOY and the Display Builder that might not be supported by the next tool.
 Existing BOY rules may refer to widget properties that do not map to
 Display Builder widget properties.
 
+Some BOY screens contained 'monitoring' widgets without a 'pv_name',
+then updating the 'pv_value' from a rule or script.
+Such displays should be updated to use a proper PV, i.e. set the 'pv_name'
+which then updates the 'pv_value'.
