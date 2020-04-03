@@ -59,6 +59,21 @@ about unsupported widget types when the BOY display contained a widget
 that is not available, for example because it was a site-specific widget
 that has not been implemented, yet.
 
+Alarm Indication
+----------------
+
+Display Builder widgets consistently indicate PV alarms via
+a border around the widget.
+The border changes not only color but also line style to be recognizable
+by users with color vision deficiency.
+The alarm sensitive border is by default enabled but can be disabled
+via a widget property.
+
+Other display tools (EDM, BOY) might have allowed alternate alarm indications,
+for example an alarm sensitive foreground color, background color, 'blinking' colors etc.
+The display builder does not support these because using just a color
+would be insufficient for color vision deficient users, and inconsistent alarm
+indications result in, well, inconsistent displays.
 
 Labels
 ------
