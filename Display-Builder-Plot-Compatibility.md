@@ -1,3 +1,5 @@
+Plots are complex widgets and very likely to require manual adjustments to the auto-converted files.
+
 The Display Builder provides several plot widgets:
 
  * `XYPlot` for waveforms
