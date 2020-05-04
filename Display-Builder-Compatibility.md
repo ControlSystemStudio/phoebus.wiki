@@ -131,6 +131,16 @@ is unknown. The Display Builder thus converts most BOY plots into `XYPlot` widge
 Such displays likely require manual editing to adjust details,
 and/or to replace the plot with a `Stripchart` or `Data Browser` widget.
 
+### `buffer_size`
+
+The legacy `XYGraph` widget traces had a `buffer size` property.
+To display waveform PVs, it needed to be set to the waveform size,
+often done via scripts.
+This is no longer necessary because the `XYPlot` automatically uses
+the actual waveform data.
+Legacy scripts that try to set the `buffer size` will fail,
+but such failures can usually be ignored.
+
 
 Tabs
 ----
