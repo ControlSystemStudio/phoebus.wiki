@@ -213,6 +213,37 @@ you might have to adjust its "Width" and "Height" settings that BOY ignored to g
 resize behavior.
 
 
+Macros
+------
+
+Both BOY and the Display Builder support macros with the same `$(MACRO_NAME)` syntax
+in similar places, but there are subtle differences.
+
+The Display Builder sees macros as a collection of name/value settings without any specific order, while BOY keeps macros as a list of name/value settings.
+The Display Builder evaluates macros when they are used, while BOY expanded macros earlier.
+These implementations are based on different assumptions about the frequency of macro definition vs. use and related optimizations.
+
+For example, assume macros `A=1` and `B=$(A)`.
+The Display Builder keeps these as `A=1` and `B=$(A)`, or `B=$(A)` and `A=1`, again the order doesn't matter.
+When some widget finally uses `$(B)`, it's expanded to the value of `B`, i.e. `$(A)`, which then expands to `1`.
+BOY would expand macros at some time between definition and use. So the example macros changed into `A=1` and `B=1`, in that order, with the value of B already resolved.
+
+To the end user, the behavior is the same with one exception. BOY allows circular re-definition of macros.
+Assume `A=1`, `B=2` in a top-level display. An embedded display then defines `SAVE=$(A)`, `A=$(B)`, `B=$(SAVE)`. In BOY, the embedded content ends up with `A=2`, `B=1`, `SAVE=1`, i.e. the values of A and B are swapped, and there is a leftover SAVE macro.
+In the Display Builder, the embedded content ends up with `SAVE=$(A)`, `A=$(B)`, `B=$(SAVE)`. When trying to evaluate `$(A)`, this expands to `$(B)`, which then resolves to `$(SAVE)`, then `$(A)` and so on, creating an infinite loop that will be detected and the macro evaluation stops.
+Such displays will have to be updated to remove circular macro re-definitions.
+
+BOY macro definition include an option to _not_ include parent macros.
+This was originally provided to be compatible with EDM, but when neither the original EDM developer
+nor any local BOY user could come up with a use case for _not_ including parent macros,
+this option was omitted. Macros in the Display Builder thus behave like environment variables,
+child widgets always inherit parent macros which they can redefine or ignore, but not drop.
+
+Finally, the Display Builder will fall back to environment variables when resolving macros.
+When for example resolving `$(USER)` but no USER macro has been defined, it will fall back
+to a `$(USER)` environment variable.
+
+
 Scripts
 -------
 
