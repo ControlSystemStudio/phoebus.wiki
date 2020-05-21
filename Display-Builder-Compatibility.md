@@ -182,6 +182,37 @@ and operators need to guess where they can click,
 you may want to look for professional help.
 
 
+Embedded Displays
+-----------------
+
+The "Linking Container" in BOY is now called "Embedded Display".
+Functionality is similar with a few different details.
+
+Embedded content is loaded in background threads.
+While BOY would freeze the UI until all linking container content has been resolved,
+the Embedded Display content is loaded in background threads.
+
+As a corollary to handling the embedded content in background threads,
+the content is a "black box".
+The embedded display widget itself starts out empty.
+As its content is resolved, it will be displayed.
+This might be fast when the content is loaded from a local file.
+It might take longer via remote file systems, or never happen in case of errors.
+The main display has no knowledge of the embedded content.
+In the editor, one cannot "snap" to widgets inside an embedded container.
+At runtime, scripts in the parent display cannot access the embedded content.
+
+The suggested "Resize Behavior" option is "No Resize", the default, because text and line widths
+in resized content tends to look out of place compared to the parent display.
+When selecting to resize either the content or the container, note that this is based on the
+size declared by the content, i.e. the "Width" and "Height" settings of the embedded display.
+BOY ignored the declared size and instead computed the convex hull of the content.
+Honoring the declared size avoids surprises and allows you to for example add some empty space around
+the widgets in the content. When embedding existing BOY `*.opi` content,
+you might have to adjust its "Width" and "Height" settings that BOY ignored to get the desired
+resize behavior.
+
+
 Scripts
 -------
 
