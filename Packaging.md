@@ -134,3 +134,49 @@ Download wix311-binaries.zip from https://wixtoolset.org, unpack, place on path.
 The resulting `CSS_Phoebus-%V%.exe` can be distributed to end users who run it to install.
 The result will be found under `C:\\Program Files\CSS_Phoebus`.
 
+
+
+Linux
+-----
+
+Build:
+```
+cd phoebus
+ant clean
+ant
+```
+
+Assemble runnable application:
+```
+cd phoebus-product/target
+V=`echo product-*.jar | sed 's/product-//' | sed 's/.jar//'`
+rm -rf CSS_Phoebus
+
+# May get icon from e.g.
+# https://github.com/kasemir/phoebus-sns/blob/master/app_template/Contents/Resources/cmd.icns
+# and add via --icon /path/to/css.icns
+$JAVA_HOME/bin/jpackage --name CSS_Phoebus --input lib --main-jar ../product-$V.jar  --type app-image
+```
+
+Add online help
+```
+cp -r ../../docs/build/html CSS_Phoebus/lib
+mv CSS_Phoebus/lib/html CSS_Phoebus/lib/doc
+```
+
+The application could be used as is:
+```
+CSS_Phoebus/bin/CSS_Phoebus -help
+CSS_Phoebus/bin/CSS_Phoebus -resource "pv://?sim://sine&app=probe"
+
+```
+
+It could also be ZIPed for distribution.
+
+A second jpackage pass wraps it into a `*.rpm`:
+
+```
+$JAVA_HOME/bin/jpackage --name CSS_Phoebus --app-version $V --app-image CSS_Phoebus
+```
+
+The resulting `css_phoebus-$V-1.x86_64.rpm` will install as `/opt/css_phoebus`.
