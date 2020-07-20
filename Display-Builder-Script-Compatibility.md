@@ -194,7 +194,7 @@ Though unlikely, it is also possible that
 
 Script can thus be used to support a generic user display,
 using a best effort to indicate the most recent value of PVs.
-Script cannot implement a data acquisition system which dependably
+Scripts cannot implement a data acquisition system which dependably
 handles every value sent by a PV.
 
 
@@ -233,7 +233,7 @@ if do_it:
 ```
 
 This script will be triggered when the display is opened and the local PV connects
-with initial value 0. When the button is pressed, the PV triggers the script with
+with initial value 0. When the button is pressed and writes 1 to the PV, the PV triggers the script with
 value 1 and we do what we need to do, finally resetting the PV.
 The script will be called again because of that new value 0, but not do anything.
 
