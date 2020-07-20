@@ -32,12 +32,14 @@ Instead of importPackage, use the fully qualified name.
 
 Example:
 ```
+# Rhino
 importPackage(Packages.org.csstudio.opibuilder.scriptUtil);
 widget.setPropertyValue("text", PVUtil.getString(pvs[0]));
 ```
 
 needs to change into the following, including use of the new package name:
 ```
+# Nashorn
 PVUtil = org.csstudio.display.builder.runtime.script.PVUtil;
 widget.setPropertyValue("text", PVUtil.getString(pvs[0]));
 ```
