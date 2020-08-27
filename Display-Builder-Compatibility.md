@@ -17,6 +17,7 @@ The Display Builder was implemented with compatibility in mind:
  * Widgets are designed to be single-purpose. Compared to BOY, the `LED` has been replaced
    by a binary LED widget and a separate Multi-State LED. The BOY `XYGraph` has been replaced
    by several more specific plotting widgets.
+   The file selection option of the text entry is now a separate File Selector widget.
 
 Generic file formats and widgets with a specific meaning will be easier to translate into the next tool.
 
@@ -97,6 +98,14 @@ Replacing TextUpdate Widget
  with a Label
 ```
 
+Text Entry
+----------
+
+The BOY version had options to support File/Directory or Date/Time selection.
+In the Display Builder, the Text Entry widget is focused on plain texts.
+There is a separate File Selector widget.
+Legacy displays that used the Text Entry with the file option are translated
+into a pair of Text Entry and File Selector widgets.
 
 LED, MultiStateLED
 ------------------
