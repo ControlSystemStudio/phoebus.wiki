@@ -128,6 +128,11 @@ Plots
 
 See [[Display Builder Plot Compatibility]].
 
+Table
+-----
+
+See [[Display Builder Table Compatibility]].
+
 
 Tabs
 ----
