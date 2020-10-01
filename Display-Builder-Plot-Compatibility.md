@@ -23,3 +23,19 @@ This is no longer necessary because the `XYPlot` automatically uses
 the actual waveform data.
 Legacy scripts that try to set the `buffer size` will fail,
 but such failures can usually be ignored.
+
+### 'Scatter' plot?
+
+In addition to the XYPlot for X, Y waveforms, or the Stripchart for scalars over time,
+there is often the need for a 'scatter' plot.
+In practice, there are several approaches to merge updates from X and Y PVs for such a 'scatter' plot:
+
+ * Have 'Y' update trigger a data point, using the then-current value of X
+ * Have 'X' update ... of Y
+ * Have a third 'Trigger' PV
+ * Pick values where the time stamp matches with 0.01 seconds
+ * Something entirely different
+
+Trying to implement this in the scatter plot widget runtime will always end up missing some desired option.
+The display builder thus leaves this logic to an IOC, i.e. you need to use for example `compress` or histogram records
+to collect the X and Y data into waveforms, which can then easily be shown in the XYPlot.
