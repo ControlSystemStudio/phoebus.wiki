@@ -165,8 +165,11 @@ relocating a complete directory tree. It will also allow accessing the same file
 locally via file links like `/home/controls/displays/...` and remotely via `http://display_file_server.site.org/controlroom/displays/...`.
 When configuring a related display or embedded display or image file name, the display editor
 will try to turn the file path that you select in the file browser into a link that is relative
-to the edited display.
-
+to the edited display. Depending on the operating system, the default file selector dialog
+might automatically expand symbolic links or otherwise adjust the path, which is not always
+helpful. The display editor allows you to manually enter or adjust the path,
+which might be necessary if the value obtained from a file selector dialog does not meet
+your intention of for example using symbolic links.
 
 Actions, Action Buttons
 -----------------------
