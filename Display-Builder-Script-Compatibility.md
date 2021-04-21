@@ -38,6 +38,16 @@ Any script that performs a function on the control system needs to be turned int
 or maybe a python-based service that uses Channel Access or PVAccess.
 Scripts in a display may be used to help display something, but they must not operate on the control system.
 
+Finally, remember that the Display Builder is meant to be a display tool,
+showing the value of PVs to users and allowing users to enter new values,
+which are then written to PVs.
+The fact that there is a scripting interface doesn't mean that you must use it.
+It is not meant to improve your overall productivity, golf score or general happiness.
+If you wonder how a Display Builder script can do a specific thing
+and want to ask for help, check https://en.wikipedia.org/wiki/XY_problem
+to see if maybe the problem you're trying to solve should use a different
+approach.
+
 Below are some specific script porting hints.
 
 
