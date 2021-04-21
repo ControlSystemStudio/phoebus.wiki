@@ -12,10 +12,31 @@ without directly impacting the UI responsiveness.
 
 At the same time, each script is in fact a (small) application, implemented
 based on the BOY or Display Builder API.
-Like any application code, a script needs to be updated as the API changes.
+Like any application code, a script needs to be updated as the API changes,
+and we do not offer any guarantee regarding API stability.
+If you have to ask how to do something now,
+you will have to ask again in a few years as the API changes.
 A script implemented for BOY will need to be rewritten for the Display Builder.
 Check the Display Builder examples under `script_util` for hints on porting
-scripts. 
+scripts, because for BOY and the Display Builder there are at least some
+similarities, but note that the Display Builder web runtime, which can
+display most of the basic Display Builder widgets and their properties,
+will never be able to execute Display Builder scripts because it's using
+a totally different environment (JavaScript in web browser DOM as opposed
+to Jython in JVM). 
+
+Apart from the maintainability, there are other caveats.
+A display script should never 'do' anything.
+If your control system depends on a script in a display to perform a function,
+for example to ramp a power supply voltage up or to open a relief valve in case of overpressure,
+you are mis-using scripts.
+Always ask yourself: What will happen if the user closes the display, will I then lose
+some necessary control system functionality like overpressure protection or power supply ramp-up?
+What happens if multiple users open copies of the same display, will several scripts then try to
+operate on the same subsystem, the power supply will ramp up twice as fast?
+Any script that performs a function on the control system needs to be turned into an IOC,
+or maybe a python-based service that uses Channel Access or PVAccess.
+Scripts in a display may be used to help display something, but they must not operate on the control system.
 
 Below are some specific script porting hints.
 
