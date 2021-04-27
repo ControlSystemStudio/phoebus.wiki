@@ -2,7 +2,7 @@ Plots are complex widgets and very likely to require manual adjustments to the a
 
 The Display Builder provides several plot widgets:
 
- * `XYPlot` for waveforms
+ * `XYPlot` for waveforms, either a `Y` waveform over its array indices, or a `Y` waveform for values over an `X` waveform for positions, where both waveforms need to have the same element count
  * `Stripchart` and `Data Browser` for scalar PVs over time
 
 The BOY `XYGraph` widget implemented both functionalities,
