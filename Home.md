@@ -32,3 +32,9 @@ Until about May 2019 it was available for both the Eclipse- and Phoebus-based CS
 Since then, its development focused on Phoebus.
 
 See also [[Display Builder Compatibility]].
+
+## Alarm System
+
+ * Setup: https://github.com/ControlSystemStudio/phoebus/tree/master/app/alarm#readme for setup.
+
+ * Python lib for creating an alarm config, includes support for translating from ALH: https://gitlab.helmholtz-berlin.de/acs/pyphoebus
