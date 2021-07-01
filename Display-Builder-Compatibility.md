@@ -6,7 +6,7 @@ They all use different source code, are based on different graphics libraries, a
 For various reasons, you might be interested in transitioning from one tool to another.
 Keep in mind, though, that the transition from MEDM, EDM, BOY to the Display Builder is unlikely to be the last
 and only update that a long-running site will have to perform. For example, you might also want to
-access Display Builder files via a [a web runtime](https://github.com/kasemir/dbwr).
+access Display Builder files not only in a full-featured desktop runtime but also via a [a web runtime](https://github.com/kasemir/dbwr).
 
 The Display Builder was implemented with compatibility in mind:
 
@@ -38,7 +38,6 @@ Still, an automated, perfect conversion will never be possible.
 Each site needs to decide if or when it is advantegeous to transition to a new tool,
 or if it is more viable to stay with the existing tool.
 
-
 General use of Widgets and Properties
 -------------------------------------
 
@@ -59,6 +58,11 @@ When importing BOY displays into the Display Builder, you might see warnings
 about unsupported widget types when the BOY display contained a widget
 that is not available, for example because it was a site-specific widget
 that has not been implemented, yet.
+
+In comparison, the situation is similar to the rapid evolution of cell phones.
+While each new type of smartphone can import your basic list of contacts (name, address, phone number),
+features like custom ring tones or the app you wrote to mange your contacts on the PalmPilot won't
+transfer. So stick to the basics.
 
 Alarm Indication
 ----------------
