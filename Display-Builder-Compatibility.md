@@ -188,16 +188,23 @@ While BOY would in some cases trigger such actions from a plain mouse click,
 this is not supported for several reasons:
 
  * In a control system display, the widget functionality needs to be obvious.
-   Button: Will do something when clicked.
+   A button will do something when clicked.
    This is not a video game where one should try to click on everything
    just in case there's some hidden functionality there.
+
+ * When for example the icon of a valve supports a direct "on click" action as in BOY,
+   the results can be unexpected and dangerous. Will the click simply open a detail screen?
+   Will it open/close the valve?
+   A designated action button with labels like "Open", "Close", "Detail" avoids surprises.
 
  * Quite a few widgets already react to the primary mouse button click,
    for example a text entry widget will start editing.
     
 If a hidden action needs to be assigned to a click on some region,
 an action button with the 'transparent' option selected can be placed
-over that region.
+over that region. It's usage, however, is discouraged for the reasons mentioned
+above. Support for this behavior is not guaranteed in all implementations,
+for example the web runtime.
 If you end up with many displays that have transparent i.e. invisible buttons
 and operators need to guess where they can click,
 you may want to look for professional help.
