@@ -37,5 +37,5 @@ See also [[Display Builder Compatibility]].
 
  * For general idea, see "Alarms" and "Alarm Guidelines" on https://controlssoftware.sns.ornl.gov/training/2019_USPAS
  * For setup, see https://github.com/ControlSystemStudio/phoebus/tree/master/app/alarm#readme
-
  * Python lib for creating an alarm config, includes support for translating from ALH: https://gitlab.helmholtz-berlin.de/acs/pyphoebus
+ * Notes on [[Alarm Logging]]
