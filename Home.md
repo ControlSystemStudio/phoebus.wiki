@@ -31,7 +31,7 @@ In 2016, it was developed for CS-Studio Eclipse.
 Until about May 2019 it was available for both the Eclipse- and Phoebus-based CS-Studio.
 Since then, its development focused on Phoebus.
 
-See also [[Display Builder Compatibility]].
+See also [[Display Builder Compatibility]], [[HiDPI-Support]]
 
 ## Alarm System
 
