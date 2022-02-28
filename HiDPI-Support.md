@@ -37,3 +37,5 @@ https://wiki.archlinux.org/title/HiDPI#JavaFX
 
 Proven recipes?
 
+ * `export GDK_SCALE=2`
+
