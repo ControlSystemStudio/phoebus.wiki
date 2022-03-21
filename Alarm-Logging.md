@@ -100,7 +100,7 @@ Basic list of recent alarms:
 
  * From top-left menu, select Kibana, Discover
  * Select the alarms_state index pattern
- * From available fields, select config, current_severity, severity
+ * From available fields, select config, current_severity, severity, latch
  * Select desired time range in upper right corner
 
 To then narrow the alarm listing to just one PV:
@@ -110,10 +110,31 @@ To then narrow the alarm listing to just one PV:
  * Select "is" operator
  * Select one of the suggest PVs for a value
 
+Alternatively to the PV name, or in addition to the PV name, show only
+the first occurrence of an alarm:
+
+ * "Add filter"
+ * Select "latch" field
+ * Select "is" operator
+ * Select "true"
+
+Basic "how many alarms over time" plot:
+
+ * Visualize, add a "Line" graph
+ * Select the "*alarms_state*" data source
+ * Add filter: current_severity is one of MINOR, MAJOR, INVALID, UNDEFINED
+   (could also filter on current_severity is not OK)
+ * Data Metrics: Y-Axis Aggregation "Count", label "Alarm Count"
+ * Data Buckets: X-Axis Aggregation "Data Histogram", field "message_time", Interval "Auto", label "Time"
+ * Save as "Timeline (PV)"
+
+Basic "how many latche alarms over time" plot:
+ * As above, but filter on "latch is true"
+
 Plot of Top Alarm Trigger PVs:
 
  * Visualize, add a "Vertical Bar" graph
- * Select the *alarms_state_ data source
+ * Select the "*alarms_state*" data source
  * Add filter: current_severity is one of MINOR, MAJOR, INVALID, UNDEFINED
  * Data Metrics: Y-Axis Aggregation "Count", label "Alarm Count"
  * Data Buckets: X-Axis Aggregation "Terms", field "pv", Order by "Metric: Alarm Count",
