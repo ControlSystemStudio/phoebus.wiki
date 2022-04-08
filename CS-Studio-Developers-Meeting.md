@@ -1,1 +1,0 @@
-# CS-Studio Developers Meeting
