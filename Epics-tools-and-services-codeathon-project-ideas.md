@@ -1,4 +1,4 @@
-# Code-a-thon project ideas
+# Codeathon project ideas
 
 Collection of projected ideas for codeathon sessions.
 
