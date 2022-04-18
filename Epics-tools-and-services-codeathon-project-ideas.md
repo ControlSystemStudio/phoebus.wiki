@@ -14,15 +14,15 @@ The online help mechanism is currently based on some key ideas:
  * Should be built into the product and available from "Help" menu
  * Still want to allow including HTML content from other sources (javadoc)
 
- This is all achieved by tweaking the sphinx `conf.py`, https://github.com/ControlSystemStudio/phoebus/blob/4cd48cc3e93ddaef82827fd546cbdeff842cba3a/docs/source/conf.py#L248, so that it searches all the `app/*/doc`
+This is all achieved by tweaking the sphinx `conf.py`, https://github.com/ControlSystemStudio/phoebus/blob/4cd48cc3e93ddaef82827fd546cbdeff842cba3a/docs/source/conf.py#L248, so that it searches all the `app/*/doc`
 folders for markup files or pre-generated html content.
 It's described on https://github.com/ControlSystemStudio/phoebus/blob/master/docs/README.md, but has some downsides:
 
  * Our customization of conf.py can break with sphinx updates
  * Can't directly edit-on-github, https://github.com/ControlSystemStudio/phoebus/issues/2028
- * In the standalone online version, https://control-system-studio.readthedocs.io/en/latest/, we can only show the markup-based content. Links to pregenerated html like the "Java Doc for scripts" on https://control-system-studio.readthedocs.io/en/latest/app/display/editor/doc/scripts.html are broken
+ * In the standalone online version, https://control-system-studio.readthedocs.io/en/latest/, we can only show the markup-based content. Links to pre-generated html like the "Java Doc for scripts" on https://control-system-studio.readthedocs.io/en/latest/app/display/editor/doc/scripts.html are broken
 
-Ideas:
+Potential topics:
  * Review key ideas
  * Check if https://github.com/ControlSystemStudio/phoebus/blob/master/docs/README.md needs updates or clarifications
  * Check/extend documentation for Phoebus applications
@@ -38,7 +38,8 @@ Release Phoebus binaries to maven central repositories.
 ## Upgrade epics services and tools to elastic8
 Difficulty: medium/low
 
-Update all Epics middle layer services ( and the few clients which directly query the elastic backend) to uses elastic 8.
+ * Update all Epics middle layer services ( and the few clients which directly query the elastic backend) to uses elastic 8.
+ * Describe how to copy data from existing elastic 7 installation to new elastic 8 server.
 
 ## ChannelFinder/Directory service integration into ca and pva
 Difficulty: medium
