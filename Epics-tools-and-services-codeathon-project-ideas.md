@@ -6,7 +6,26 @@ Collection of projected ideas for codeathon sessions.
 
 Complete open Issue tickets on [github](https://github.com/ControlSystemStudio/phoebus/issues)
 
-## Documentation for Phoebus applications
+## Online Help
+ 
+The online help mechanism is currently based on some key ideas:
+ * Help should fundamentally be implemented in a markdown format (read-the-docs/sphinx, comparably simple to learn, is also readable as plain ASCII text)
+ * Help for application XXX should be located close to the source code (app/XXX/doc/ folder, easy to update as application is extended)
+ * Should be built into the product and available from "Help" menu
+ * Still want to allow including HTML content from other sources (javadoc)
+
+ This is all achieved by tweaking the sphinx `conf.py`, https://github.com/ControlSystemStudio/phoebus/blob/4cd48cc3e93ddaef82827fd546cbdeff842cba3a/docs/source/conf.py#L248, so that it searches all the `app/*/doc`
+folders for markup files or pre-generated html content.
+It's described on https://github.com/ControlSystemStudio/phoebus/blob/master/docs/README.md, but has some downsides:
+
+ * Our customization of conf.py can break with sphinx updates
+ * Can't directly edit-on-github, https://github.com/ControlSystemStudio/phoebus/issues/2028
+ * In the standalone online version, https://control-system-studio.readthedocs.io/en/latest/, we can only show the markup-based content. Links to pregenerated html like the "Java Doc for scripts" on https://control-system-studio.readthedocs.io/en/latest/app/display/editor/doc/scripts.html are broken
+
+Ideas:
+ * Review key ideas
+ * Check if https://github.com/ControlSystemStudio/phoebus/blob/master/docs/README.md needs updates or clarifications
+ * Check/extend documentation for Phoebus applications
 
 ## Phoebus Release
 Difficultly: medium/easy
