@@ -62,10 +62,10 @@ Difficulty: medium/easy
 Complete minor changes to the DLS project on visualizing disconnect events in the databrowser.
 Port the changes from the eclipse CS-Studio to Phoebus
 
-## Java17
+## Java17 (18?)
 Difficulty: medium/easy
 
-Build and test Phoebus with Java17 and openjfx 17
+Build and test Phoebus with Java17(18?) and openjfx 17(18?)
 
 ## Explore GraalVM
 Difficulty: medium/easy
