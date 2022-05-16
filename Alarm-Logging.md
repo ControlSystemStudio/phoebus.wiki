@@ -96,7 +96,7 @@ Kibana Recipes
 
 Open web browser to http://localhost:5601 (unless remote access was enabled as shown above).
 
-Basic list of recent alarms:
+**Basic list of recent alarms:**
 
  * From top-left menu, select Kibana, Discover
  * Select the alarms_state index pattern
@@ -118,7 +118,31 @@ the first occurrence of an alarm:
  * Select "is" operator
  * Select "true"
 
-Basic "how many alarms over time" plot:
+
+**Table of recent alarm counts:**
+
+ * Visualize, add a "Data Table"
+ * Select the "*alarms_state*" data source
+ * Leave "Metrics" on "Count"
+ * Under Buckets, add "Split Rows"
+ * Aggregation "Terms", selecting the field "pv", leaving metric: count
+ * "Add sub-buckets", "Split Rows", "Terms", "current_severity"
+ * "Add sub-buckets", "Split Rows", "Terms", "severity"
+ * Finally under "Options" increase the "Per Page" count to 20
+
+To colorize table cells with "OK", "MINOR", "MAJOR" as green, orange, red:
+This has to be done via a global setting.
+Under Management, find Kibana Index Patterns, then the "*alarms_state*".
+In the table of fields, locate "current_severity". Click the edit "pencil" at the right edge of the row:
+
+ * Format: Color
+ * Add pattern OK with color green
+ * Add pattern MINOR with color orange
+ * Add pattern MAJOR with color red
+
+Repeat for the "severity" field. GUI may be iffy, had to click on color in popup, was not able to enter the RGB values, so hard to get the exact same coloring for "current_severity" vs. "severity".
+
+**Basic "how many alarms over time" plot:**
 
  * Visualize, add a "Line" graph
  * Select the "*alarms_state*" data source
@@ -131,7 +155,7 @@ Basic "how many alarms over time" plot:
 Basic "how many latche alarms over time" plot:
  * As above, but filter on "latch is true"
 
-Plot of Top Alarm Trigger PVs:
+**Plot of Top Alarm Trigger PVs:**
 
  * Visualize, add a "Vertical Bar" graph
  * Select the "*alarms_state*" data source
@@ -142,12 +166,12 @@ Plot of Top Alarm Trigger PVs:
  * Under "Metrix & axes", change X-axis "Align" to "Angled"
  * Save as "Top Alarm Trigger PVs"
 
-Plot of Top Latched Alarms:
+**Plot of Top Latched Alarms:**
 
  * Same as Top Alarm Trigger PVs,
    but add a filter where "latch" is "true"
 
-Dashboard:
+**Dashboard:**
  
  * Create dashboard, add/position visualizations
  * Select time range 24 hours
