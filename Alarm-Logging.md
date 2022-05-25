@@ -121,6 +121,10 @@ the first occurrence of an alarm:
 
 **Table of recent alarm counts:**
 
+Kibana keeps changing. The "Visualize" link used to be right there.
+Then it moved to "Kinaba, Visualize" and with 7.xx it's under
+"Kibana, ﻿Visualize Library, Create new ..., Aggregation Based".
+
  * Visualize, add a "Data Table"
  * Select the "*alarms_state*" data source
  * Leave "Metrics" on "Count"
@@ -152,7 +156,7 @@ Repeat for the "severity" field. GUI may be iffy, had to click on color in popup
  * Data Buckets: X-Axis Aggregation "Data Histogram", field "message_time", Interval "Auto", label "Time"
  * Save as "Timeline (PV)"
 
-Basic "how many latche alarms over time" plot:
+Basic "how many latched alarms over time" plot:
  * As above, but filter on "latch is true"
 
 **Plot of Top Alarm Trigger PVs:**
