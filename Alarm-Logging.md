@@ -121,8 +121,8 @@ the first occurrence of an alarm:
 
 **Table of recent alarm counts:**
 
-Kibana keeps changing. The "Visualize" link used to be right there.
-Then it moved to "Kinaba, Visualize" and with 7.xx it's under
+Kibana keeps changing. The "Visualize" link used to be right in the sidebar.
+Then it moved to "Kibana, Visualize" and with 7.17 it's under
 "Kibana, ﻿Visualize Library, Create new ..., Aggregation Based".
 
  * Visualize, add a "Data Table"
@@ -133,6 +133,7 @@ Then it moved to "Kinaba, Visualize" and with 7.xx it's under
  * "Add sub-buckets", "Split Rows", "Terms", "current_severity"
  * "Add sub-buckets", "Split Rows", "Terms", "severity"
  * Finally under "Options" increase the "Per Page" count to 20
+ * 
 
 To colorize table cells with "OK", "MINOR", "MAJOR" as green, orange, red:
 This has to be done via a global setting.
@@ -153,8 +154,11 @@ Repeat for the "severity" field. GUI may be iffy, had to click on color in popup
  * Add filter: current_severity is one of MINOR, MAJOR, INVALID, UNDEFINED
    (could also filter on current_severity is not OK)
  * Data Metrics: Y-Axis Aggregation "Count", label "Alarm Count"
- * Data Buckets: X-Axis Aggregation "Data Histogram", field "message_time", Interval "Auto", label "Time"
- * Save as "Timeline (PV)"
+ * Data Buckets: X-Axis Aggregation "Date Histogram", field "message_time", Interval "Auto", label "Time"
+ * Save as "Timeline (PV)".
+   With newer versions, it can directly be added to a new or existing dashboard,
+   but selecting "Add to library" makes easier to reach for addition to multiple dashboards
+   or to edit.
 
 Basic "how many latched alarms over time" plot:
  * As above, but filter on "latch is true"
