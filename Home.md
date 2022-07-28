@@ -1,10 +1,12 @@
-Phoebus is an update to the [Control System Studio](http://controlsystemstudio.org) project.
+Phoebus is the actively developed version of the [Control System Studio](http://controlsystemstudio.org) project.
 
-CS-Studio was originally built using the Eclipse Rich Client Platform (RCP), but over time this toolkit has become  restrictive and is the cause of a number of problems both for users and developers.
+CS-Studio was originally built using the Eclipse Rich Client Platform (RCP), but over time this toolkit has become restrictive and is the cause of a number of problems both for users and developers.
 
-The Phoebus project aims to replace Eclipse RCP with a lightweight framework based on Java 9+ and [[JavaFX]].
+The Phoebus project replaces Eclipse RCP with a lightweight framework based on Java (version 9 and higher) and [[JavaFX]].
+For example, the use of Eclipse extension points has been replaced with the Java service provider interface (SPI),
+and instead of SWT we use JavaFX.
 
-The CS-Studio Eclipse project will be supported as long as sites are prepared to contribute to its maintenance.
+The Eclipse-based CS-Studio project will be supported as long as sites are prepared to contribute to its maintenance.
 
 ## Terminology
 
