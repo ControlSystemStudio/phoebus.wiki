@@ -111,6 +111,19 @@ There is a separate File Selector widget.
 Legacy displays that used the Text Entry with the file option are translated
 into a pair of Text Entry and File Selector widgets.
 
+Like the Text Entry widget in BOY, the current Text Entry implementation requires confirmation via `Enter`.
+In its normal state, the widget display the current value of a PV.
+When you click the widget or type anything into the widget, it enters an 'active' state, just like the legacy implementation, except that the active state is now also indicated by a different background color.
+The widget will stop displaying received PV updates so you can edit without interruptions. Press `Enter` to confirm and write the entered value to the PV. Press `Escape`, `Tab`, or click elsewhere to abort editing and revert to the idle state of displaying the current PV value.
+
+For example, assume the current value is 98 and you want to enter the value 101.
+Click on the widget, type `1`, `0`, `1` and then `Enter`.
+If we instead sent everything that's typed right away, the value of the PV would be 98 (initial value), then 1 (you entered "1"), followed by 10 (you added the "0" to the "1") and finally 101, which could be problematic if we assume that the PV controls for example a motor.
+Moving a motor from 98 to 101 mm is what you wanted; instead it hunted from 98 to 1, then 10, then 101.
+By entering an active state that allows editing and then sending the desired value on confirmation, we avoid erroneous intermediate value upadates.
+
+The Spinner widget contains a text field with similar behavior.
+
 LED, MultiStateLED
 ------------------
 
