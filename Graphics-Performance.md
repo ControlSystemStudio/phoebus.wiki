@@ -28,6 +28,8 @@ to see if it is able to use accelerated graphics or if it falls back to the "sw"
 You can try adding options `-Djdk.gtk.version=2` vs. `-Djdk.gtk.version=3`
 as well as `-Dprism.forceGPU=true` vs. `-Dprism.forceGPU=false` to see if that makes a difference.
 
+See also [[JavaFX]]
+
 
 Display Runtime Settings
 ------------------------
