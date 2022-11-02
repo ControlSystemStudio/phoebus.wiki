@@ -23,3 +23,5 @@ where `-Dprism.order=sw` can be used to enforce it.
 
 Generally, setting `-Dprism.forceGPU=true` can help convince JavaFX to use the accelerated graphics hardware.
 
+See also [[Graphics Performance]]
+
