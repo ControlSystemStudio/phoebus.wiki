@@ -304,6 +304,13 @@ if ScriptUtil.showConfirmationDialog(widget, "Are you sure?"):
 ```
 
 
+Embedded Displays
+-----------------
+
+To update the file shown in an embedded display widget,
+or to update the macros, see https://github.com/ControlSystemStudio/phoebus/blob/master/app/display/model/src/main/resources/examples/embedded/update_display.py
+
+
 Table Widgets
 -------------
 
