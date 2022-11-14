@@ -33,7 +33,11 @@ In 2016, it was developed for CS-Studio Eclipse.
 Until about May 2019 it was available for both the Eclipse- and Phoebus-based CS-Studio.
 Since then, its development focused on Phoebus.
 
-See also  [[Graphics Performance]], [[Display Builder Compatibility]], [[HiDPI-Support]]
+See also
+[[Graphics Performance]],
+[[Display Builder Compatibility]],
+[[HiDPI-Support]],
+['phoebusgen' Python  library](https://github.com/als-epics/phoebusgen)
 
 ## Alarm System
 
