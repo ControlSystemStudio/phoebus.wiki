@@ -9,7 +9,7 @@ Compared to for example EDM or MEDM where a button was mostly a flat rectangle a
 Linux
 -----
 
-Use `x11perf -all` to check basic X graphics performance.
+Use `x11perf -all` and `glxgears` to check basic X graphics performance.
 
 Running displays on the actual computer with locally connected monitor, mouse and keyboard will always
 be faster than running displays via `ssh -X ...`.
