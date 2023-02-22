@@ -1,4 +1,4 @@
-Plots are complex widgets and very likely to require manual adjustments to the auto-converted files.
+Plots are complex widgets and likely to require manual adjustments to auto-converted  `*.opi` files.
 
 The Display Builder provides several plot widgets:
 
@@ -13,6 +13,15 @@ When opening a display, or when bulk-converting displays offline, the PV data ty
 is unknown. The Display Builder thus converts most BOY plots into `XYPlot` widgets.
 Such displays likely require manual editing to adjust details,
 and/or to replace the plot with a `Stripchart` or `Data Browser` widget.
+
+### Waveform Data
+
+A waveform on its own does generally not provide enough information for a display.
+`Probe` or a `Text Update` widget will simply show the array elements as text like "[ 1, 2, 3, 4 ]".
+
+The `XYPlot` can show a waveform as described above. If the waveform for example represents histogram counts, a separate `X` waveform can provide the histogram bin positions.
+
+The `Data Browser` plots scalar data over time. When given a waveform, it will plot the first array element, unless the "Index" column in the "Traces" settings selects a different array element. 
 
 ### `buffer_size`
 
