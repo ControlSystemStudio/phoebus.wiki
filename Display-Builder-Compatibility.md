@@ -222,6 +222,23 @@ If you end up with many displays that have transparent i.e. invisible buttons
 and operators need to guess where they can click,
 you may want to look for professional help.
 
+Groups
+------
+
+The "Grouping Container" in BOY clipped its content. The new "Group" doesn't.
+It establishes a group of widgets which may be helpful in the editor to
+allow moving them as a whole, and it can also add an optional line or box with label
+around widgets to visually group content, but otherwise all content is shown, not clipped.
+
+This is a design decision based on finding many auto-converted EDM and BOY screens with
+groups that contained erroneous widgets. These widget had accidentally been added to groups
+via drag/drop or copy/paste operations, ending up to the far right or bottom of a group to be clipped.
+Since they were hidden, nobody noticed them.
+At runtime, though, they caused unnecessary PV traffic, or warnings because of undefined macros
+or unresolved PVs.
+
+The display builder thus doesn't clip group content. To not show a widget in a group, simply
+don't include it in a group.
 
 Embedded Displays
 -----------------
