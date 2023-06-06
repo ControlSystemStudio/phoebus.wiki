@@ -1,4 +1,4 @@
-Plots are complex widgets and likely to require manual adjustments to auto-converted  `*.opi` files.
+Plots are complex widgets and likely require manual adjustments to auto-converted  `*.opi` files.
 
 The Display Builder provides several plot widgets:
 
@@ -16,7 +16,15 @@ and/or to replace the plot with a `Stripchart` or `Data Browser` widget.
 
 ### Waveform Data
 
-A waveform on its own does generally not provide enough information for a display.
+While a scalar value in EPICS comes with units, display precision and other metadata,
+a waveform on its own does generally not provide enough information for a display.
+The elements of a waveform might represent samples taken by a fast ADC,
+where the overall timestamp of the data indicates the sample start or end time.
+A display would further need to know the inter-sample distance or sample rate to
+determine the timestamp for each sample.
+Other waveform data might represent counts of a histogram, where a display needs
+the position of each sample to generate a meaningful representation.
+
 `Probe` or a `Text Update` widget will simply show the array elements as text like "[ 1, 2, 3, 4 ]".
 
 The `XYPlot` can show a waveform as described above. If the waveform for example represents histogram counts, a separate `X` waveform can provide the histogram bin positions.
