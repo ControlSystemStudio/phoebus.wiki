@@ -13,6 +13,16 @@ via `-Djdk.gtk.version=2` or `-Djdk.gtk.version=3`.
 If for example drag/drop of panels acts erratically,
 try running with `-Djdk.gtk.version=2`.
 
+Note that any of these `-D..` options need to be added to the launcher script.
+If your `phobus.sh` currently contains something like this:
+```
+java -jar $JAR $OPT "$@" &
+```
+change that to for example
+```
+java -Djdk.gtk.version=3 -Djdk.gtk.verbose=true -jar $JAR $OPT "$@" &
+```
+
 Starting the application with `-Dprism.verbose=true` and `-Djdk.gtk.verbose=true`
 will show which graphics pipeline is used.
 `es2`, the accelerated graphics pipeline, is good.
