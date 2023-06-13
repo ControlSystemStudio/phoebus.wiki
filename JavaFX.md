@@ -4,7 +4,7 @@ JavaFX Details
 JavaFX works best when it can use accelerated graphics and runs directly on a host.
 Running via `ssh -X` might work, but will always be much slower.
 Similarly, executing inside a VM tends to be slower.
-
+Thinlinc, a commercial type of VNC, tends to be acceptable. 
 
 On Linux, JavaFX uses GTK, and can run with either GTK 2 or GTK 3.
 It will default to the newer version, but a specific version can be requested
