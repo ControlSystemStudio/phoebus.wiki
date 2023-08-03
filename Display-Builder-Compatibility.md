@@ -215,7 +215,7 @@ this is not supported for several reasons:
     
 If a hidden action needs to be assigned to a click on some region,
 an action button with the 'transparent' option selected can be placed
-over that region. It's usage, however, is discouraged for the reasons mentioned
+over that region. Its usage, however, is discouraged for the reasons mentioned
 above. Support for this behavior is not guaranteed in all implementations,
 for example the web runtime.
 If you end up with many displays that have transparent i.e. invisible buttons
