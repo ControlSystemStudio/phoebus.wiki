@@ -294,7 +294,13 @@ Message Boxes, UI interactions
 ------------------------------
 
 BOY scripts sometimes used SWT or JFace to open dialog boxes.
-The Display Builder uses JavaFX graphics, and the scripts run in background threads,
+In general, that should be avoided.
+While it is acceptable for the display **editor** to open dialogs,
+the display **runtime** must be able to simply keep running the display.
+A running display should never open dialogs which then prevent access to the
+rest of the user interface until somebody interactively completes the dialog.
+
+Technically, the Display Builder uses JavaFX graphics, and the scripts run in background threads,
 so if you need to directly call JavaFX, you need to do this via `Platform.runLater(...)`.
 
 The `ScriptUtil` has helpers for common dialogs:
