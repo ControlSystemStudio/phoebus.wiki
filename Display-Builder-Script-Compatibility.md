@@ -14,6 +14,9 @@ At the same time, each script is in fact a (small) application, implemented
 based on the BOY or Display Builder API.
 Like any application code, a script needs to be updated as the API changes,
 and we do not offer any guarantee regarding API stability.
+Since a script can access the complete Display Builder API,
+you will have to read the Java source code to familiarize yourself
+with that API.
 If you have to ask how to do something now,
 you will have to ask again in a few years as the API changes.
 A script implemented for BOY will need to be rewritten for the Display Builder.
@@ -79,6 +82,35 @@ While the long-term future of either scripting support in Java is not known,
 Jython is for now preferred because it has been longer-lived than the changing JS script support.
 The following hints are thus for Jython.
 
+Jython vs. C-Python
+-------------------
+
+Jython has the same syntax as C-Python.
+Jython is executed within the Java runtime and thus has full access to the Display Builder API,
+but it cannot use many of the popular C-Python libraries like Numpy because those depend on native code.
+C-Python on the other hand has access to libraries like Numpy, but it cannot directly access
+the Display Builder API because it executes as a separate process, distinct from the Java runtime. 
+
+The Py4J project offers an approach for starting an external C-Python process with a "JavaGateway".
+The Java runtime then communicates with the C-Python process via that gateway.
+In principle, this solves the desire of running C-Python with access to both popular libraries like Numpy
+and access to the Display Builder API.
+
+When widgets refer to script files named `*.py`, they are by default executed in Jython.
+If the first line, however, includes the text `python`, it is executed by C-Python.
+If Py4J has been installed, that C-Python script can then connect back to the Display Builder API.
+
+A "connect2j" helper has been created to assist with this approach,
+and the examples provide some Jython vs. Python scripts:
+
+ * https://github.com/ControlSystemStudio/phoebus/tree/master/app/display/model/src/main/resources/examples/connect2j
+ * https://github.com/ControlSystemStudio/phoebus/blob/master/app/display/model/src/main/resources/examples/python
+ * https://github.com/ControlSystemStudio/phoebus/tree/master/app/display/model/src/main/resources/examples/scripts
+ * https://github.com/ControlSystemStudio/phoebus/tree/master/app/display/model/src/main/resources/examples/scripts/python
+
+Regrettably, the C-Python approach using Py4J has never been as practical as the Jython support,
+so while we keep the C-Python/Py4y examples around, it is suggested to use Jython.
+The following hints are thus for Jython.
 
 Imports
 -------
