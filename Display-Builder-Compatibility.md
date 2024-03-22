@@ -177,8 +177,23 @@ at different locations along the search path.
 Links in HTML pages, on the other hand, require absolute or relative links, which has
 proven to be very successful, so the same approach was chosen for the Display Builder.
 
+This does not mean that you need to place all displays into just one folder.
+You may organize your displays hierarchically, for example as
+```
+/home/controls/displays/main.bob
+/home/controls/displays/motors/overview.bob
+/home/controls/displays/motors/template.bob
+/home/controls/displays/vacuum/overview.bob
+/home/controls/displays/vacuum/segment1.bob
+/home/controls/displays/vacuum/segment2.bob
+```
+
+You can also use soft links to make "motors" point to some specific version of motor displays which are located elsewhere in the file system.
+
 You are encouraged to use relative links whenever possible, because this will allow
-relocating a complete directory tree. It will also allow accessing the same files both
+relocating a complete directory tree. 
+For instance, a link from the main display to the vacuum overview should use `vacuum/overview.bob`.
+Relative links will also allow accessing the same files both
 locally via file links like `/home/controls/displays/...` and remotely via `http://display_file_server.site.org/controlroom/displays/...`.
 When configuring a related display or embedded display or image file name, the display editor
 will try to turn the file path that you select in the file browser into a link that is relative
