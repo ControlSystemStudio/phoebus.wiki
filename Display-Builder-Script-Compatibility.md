@@ -22,7 +22,7 @@ you will have to ask again in a few years as the API changes.
 A script implemented for BOY will need to be rewritten for the Display Builder.
 Check the Display Builder examples under `script_util` for hints on porting
 scripts, because for BOY and the Display Builder there are at least some
-similarities, but note that the Display Builder web runtime, which can
+similarities, but note that the [Display Builder web runtime](https://github.com/ornl-epics/dbwr), which can
 display most of the basic Display Builder widgets and their properties,
 will never be able to execute Display Builder scripts because it's using
 a totally different environment (JavaScript in web browser DOM as opposed
