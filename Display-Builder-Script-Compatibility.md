@@ -134,13 +134,19 @@ by updating your script imports.
 Debugging Scripts
 -----------------
 
-You can now simply
+You can simply
 ```
-print "Whatever"
+print("Whatever")
 ```
 in a script, and the output appears in the console where Phoebus was started.
 You can also open the `Debug`, `Error Log` application to see these console messages.
 
+When developing a script, statements like this will show the class name of
+a widget property:
+```
+print(widget.getPropertyValue("xxx").__class__.__name__)
+```
+You can then locate that class in the Java source code to learn about its API.
 
 Widget Properties
 -----------------
