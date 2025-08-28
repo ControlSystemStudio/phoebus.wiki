@@ -77,7 +77,7 @@ After a short while check that it's running and knows the alarm templates:
     curl http://localhost:9200
     curl http://localhost:9200/_template/*alarm*?pretty
 
-If the alarm logger has seen any alarm traffic, it should have created some `*alarm* indices:
+If the alarm logger has seen any alarm traffic, it should have created some `*alarm*` indices:
 
     curl http://localhost:9200/_cat/indices?v
 
@@ -100,8 +100,9 @@ Open web browser to http://localhost:5601 (unless remote access was enabled as s
 
  * From top-left menu, select Kibana, Discover
  * Select the alarms_state index pattern
+ * Select desired time range in upper right corner.
+   You should now see some data. If not, widen the time range.
  * From available fields, select config, current_severity, severity, latch
- * Select desired time range in upper right corner
 
 To then narrow the alarm listing to just one PV:
 
