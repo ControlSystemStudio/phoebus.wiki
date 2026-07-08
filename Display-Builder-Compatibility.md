@@ -195,9 +195,18 @@ relocating a complete directory tree.
 For instance, a link from the main display to the vacuum overview should use `vacuum/overview.bob`.
 Relative links will also allow accessing the same files both
 locally via file links like `/home/controls/displays/...` and remotely via `http://display_file_server.site.org/controlroom/displays/...`.
+
+For example, assume that you want to open the motor overview from the main display.
+In `main.bob`, create an action or a embedded display for `motors/overview.bob`,
+the _relative_ path to the motor overview.
+If you later directly open `/home/controls/displays/main.bob`
+in the file system, this will resolve to `/home/controls/displays/motors/overview.bob`.
+If you alternatively view `http://display_file_server.site.org/controlroom/displays/main.bob`,
+it will resolve to `http://display_file_server.site.org/controlroom/displays/motors/overview.bob`
+
 When configuring a related display or embedded display or image file name, the display editor
 will try to turn the file path that you select in the file browser into a link that is relative
-to the edited display. Depending on the operating system, the default file selector dialog
+to the edited display. Depending on the operating system, beware that the default file selector dialog
 might automatically expand symbolic links or otherwise adjust the path, which is not always
 helpful. The display editor allows you to manually enter or adjust the path,
 which might be necessary if the value obtained from a file selector dialog does not meet
