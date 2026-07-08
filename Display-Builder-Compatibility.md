@@ -197,7 +197,7 @@ Relative links will also allow accessing the same files both
 locally via file links like `/home/controls/displays/...` and remotely via `http://display_file_server.site.org/controlroom/displays/...`.
 
 For example, assume that you want to open the motor overview from the main display.
-In `main.bob`, create an action or a embedded display for `motors/overview.bob`,
+In `main.bob`, create an action or an embedded display for `motors/overview.bob`,
 the _relative_ path to the motor overview.
 If you later directly open `/home/controls/displays/main.bob`
 in the file system, this will resolve to `/home/controls/displays/motors/overview.bob`.
@@ -208,7 +208,15 @@ When configuring a related display or embedded display or image file name, the d
 will try to turn the file path that you select in the file browser into a link that is relative
 to the edited display. Depending on the operating system, beware that the default file selector dialog
 might automatically expand symbolic links or otherwise adjust the path, which is not always
-helpful. The display editor allows you to manually enter or adjust the path,
+helpful.
+For example, `/home/controls/displays/motors` might be a symbolic link to `/home/controls/displays/motors_version1.2.3`,
+a specific version of the motor displays.
+When you link to one of the motor displays, you probably want to link to `motors/overview.bob` and always get the "current"
+version. The file selection dialog might hand you the link as `motors_version1.2.3/overview.bob`, a link that will
+break as the deployed display versions get updated, replacing `motors_version1.2.3` with `motors_version4.5.6`.
+
+
+The display editor allows you to manually enter or adjust the path,
 which might be necessary if the value obtained from a file selector dialog does not meet
 your intention of for example using symbolic links.
 
