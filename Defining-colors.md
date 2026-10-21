@@ -17,6 +17,7 @@ final.
 - Design is preliminary.
 - What to do when colors are generated? An example is colors used for the plot
   traces.
+- Is it feasible to let the user override colors that are not explicitly listed in the default theme pack, but come from the default JavaFX theme?
 
 
 ## Requirements
