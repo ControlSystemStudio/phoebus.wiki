@@ -17,7 +17,8 @@ final.
 - Design is preliminary.
 - What to do when colors are generated? An example is colors used for the plot
   traces.
-- Is it feasible to let the user override colors that are not explicitly listed in the default theme pack, but come from the default JavaFX theme?
+- Is it feasible to let the user override colors that are not explicitly listed in the default theme pack, but come from the default JavaFX theme? Perhaps using only `.def` files is too limiting, and it would make sense to allow having a CSS file as part of the theme pack.
+- The reqs say that all colors used in DisplayBuilder have to be accessible through the `.def` file. Does that mean that the JavaFX widgets that are used to implement DisplayBuilder widgets need simpler styling, completely separate from styling of main window widgets?
 
 
 ## Requirements
